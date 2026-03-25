@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package manager;
+
+// Go code sinh ra sẽ nằm trong module này
+option go_package = "aiot/v2/manager;manager";
+
+service ManagerService {
+    // Stream từ Manager đến Agent
+    rpc ManagerToAgent(AgentRegistration) returns (stream Message) {}
+    
+    // Stream từ Agent đến Manager
+    rpc AgentToManager(stream Message) returns (Empty) {}
+}
+
+message Empty {}
+
+message Message {
+  string data = 1; // JSON string
+}
+
+message AgentRegistration {
+    string agent_id = 1;
+}
